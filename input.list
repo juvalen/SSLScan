@@ -1,0 +1,9 @@
+# Datos de entrada para check_certificates.sh
+# Introducir líneas con dirección[:puerto] de los servidores a revisar
+#
+# fqdn:port
+# IP:port
+www.bbva.es
+www.interior.gob.es
+#www.santander.es
+#www.github.com
