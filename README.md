@@ -6,14 +6,14 @@
 
 ## Instalación
 
-Cambiar al directorio *scripts/* y ejecutar estos comandos para hacerlo disponible a nivel de sistema
+Cambiar al directorio *Scripts/* y ejecutar estos comandos para hacerlo disponible a nivel de sistema
 
 1. $ sudo install -m 755 check_certificates.sh /usr/local/bin
 1. $ sudo install -D -m 644 -t /usr/local/share/check_certificates/ certificates.xsl csv.xsl
 
 ## Requisitos
 
-Se necesita instalar previamente **sslscan** y **xalan-sc**:
+Se necesita instalar previamente **sslscan** y **xalan**:
 
 * https://github.com/rbsec/sslscan/tree/master
 * *$ sudo dnf install xalan-c*
