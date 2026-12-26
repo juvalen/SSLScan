@@ -6,10 +6,10 @@
 
 ## Instalación
 
-Cambiar al directorio *Scripts/* y ejecutar estos comandos para hacerlo disponible a nivel de sistema
+Cambiar al directorio *Scripts/* y ejecutar este *script* para hacerlo disponible a nivel de sistema
 
-1. $ sudo install -m 755 check_certificates.sh /usr/local/bin
-1. $ sudo install -D -m 644 -t /usr/local/share/check_certificates/ certificates.xsl csv.xsl
+* cd scripts
+* sudo ./global.sh
 
 ## Requisitos
 
