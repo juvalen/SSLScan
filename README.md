@@ -17,12 +17,11 @@ Cambiar al directorio *scripts/* y ejecutar estos comandos para hacerlo disponib
 
 ## Ficheros
 
-| --- | --- |
-| **input.list**	 | lista de entrada de direcciones a recorrer |
-| **Salida/** | directorio por defecto para los ficheros de salida |
-| **Scripts/** | Ficheros para instalación |
+* **input.list**	 (lista de entrada de direcciones a recorrer)
+* **Salida/** (directorio por defecto para los ficheros de salida)
+* **Scripts/** (Ficheros para instalación)
 
-Contenido de **scripts/**:
+Contenido de **Scripts/**:
 
 * **certificates.xsl** (código para extraccion en XML)
 * **check_certificates.sh** (ejecutable)
@@ -30,7 +29,7 @@ Contenido de **scripts/**:
 
 Contenido de **Salida/** tras la ejecución:
 
-* certificates.csv
-* certificates.xml
-* output.xml (salida en bruto)
+* **certificates.csv**
+* **certificates.xml**
+* **output.xml** (salida en bruto)
 
