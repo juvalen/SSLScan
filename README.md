@@ -6,16 +6,16 @@ Script para extraer fechas de expiración de certificados TLS a partir de una li
   
 ## Ficheros
 
-* certificates.xsl		script para extraccion en XML
-* check_certificates.sh	ejecutable
-* csv.xsl			    para extraccion en CSV
-* input.list			    lista de entrada
-* Salida/			    directorio por defecto para los ficheros de salida (certificates.csv, certificates.xml, output.xml)
-* Scripts/              Ficheros para instalación
+* **certificates.xsl**		script para extraccion en XML
+* **check_certificates.sh**	ejecutable
+* **csv.xsl**			    para extraccion en CSV
+* **input.list**			    lista de entrada
+* **Salida/**			    directorio por defecto para los ficheros de salida (certificates.csv, certificates.xml, output.xml)
+* **Scripts/**              Ficheros para instalación
 
 ## Uso
 
-check_certificates.sh [-i FILE] [-o DIR] [-h]
+- **check_certificates.sh [-i FILE] [-o DIR] [-h]**
 
 Para hacerlo disponible a nivel de sistema
 1. $ sudo install -m 755 check_certificates.sh /usr/local/bin
