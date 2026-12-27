@@ -1,0 +1,105 @@
+.TH CHECK_CERTIFICATES.SH 1 "2026-12-25" "check_certificates" "User Commands"
+.SH NAME
+check_certificates.sh \- scan TLS endpoints with sslscan and build certificate reports
+.SH SYNOPSIS
+.B check_certificates.sh
+.RB [ \-i
+.IR FILE ]
+.RB [ \-o
+.IR DIR ]
+.RB [ \-q ]
+.RB [ \-h ]
+.SH DESCRIPTION
+Scans the targets listed in the input file with
+.BR sslscan ,
+then transforms the XML result with
+.B Xalan
+into a certificate XML file and a CSV listing.
+.PP
+If
+.B \-i
+or
+.B \-o
+is omitted and standard input is a terminal, the script asks for the value and
+offers the default, which is accepted by pressing Enter.
+Without a terminal (cron, pipes), the default is used without asking.
+.SH OPTIONS
+.TP
+.BR \-i ", " \-\-input " " \fIFILE\fR
+Target list. Default:
+.IR input.list .
+.TP
+.BR \-o ", " \-\-output " " \fIDIR\fR
+Output directory, created if missing. Default:
+.IR Salida .
+.TP
+.BR \-q ", " \-\-quiet
+Suppress screen output. Errors are still written to standard error.
+Prompts still appear for omitted values when run from a terminal.
+.TP
+.BR \-h ", " \-\-help
+Show usage and exit.
+.PP
+Long options also accept the form
+.BI \-\-input= FILE
+and
+.BI \-\-output= DIR\fR.
+.SH INPUT FILE
+One
+.IR host [: port ]
+per line. Blank lines and lines starting with
+.B #
+(optionally indented) are ignored. Comments after a target are not removed.
+.PP
+.RS
+.nf
+# web servers
+www.example.com:443
+mail.example.com:993
+.fi
+.RE
+.SH FILES
+Generated in the output directory and overwritten on each run:
+.TP
+.I output.xml
+Raw sslscan results.
+.TP
+.I certificates.xml
+Certificate details.
+.TP
+.I certificates.csv
+CSV listing.
+.PP
+Read from
+.IR /usr/local/share/check_certificates :
+.TP
+.I certificates.xsl
+Stylesheet for certificates.xml.
+.TP
+.I csv.xsl
+Stylesheet for certificates.csv.
+.SH EXIT STATUS
+.B 0
+on success.
+.B 1
+on usage errors, unreadable input, no targets, or a missing command or stylesheet.
+If
+.BR sslscan ,
+.B Xalan
+or another command fails, the script stops with a non-zero status.
+.SH EXAMPLES
+Prompt for both values:
+.PP
+.RS
+.B ./check_certificates.sh
+.RE
+.PP
+Run without prompts:
+.PP
+.RS
+.B ./check_certificates.sh \-i servers.list \-o reports
+.RE
+.SH DEPENDENCIES
+.BR bash (1),
+.BR sslscan (1),
+.B Xalan

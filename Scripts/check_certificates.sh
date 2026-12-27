@@ -3,20 +3,21 @@
 set -euo pipefail
 
 PROG=${0##*/}
-SCRIPT_DIR=$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")
 XSL_DIR=/usr/local/share/check_certificates
 DEFAULT_INPUT=input.list
 DEFAULT_OUTDIR=Salida
 input=
 outdir=
+quiet=0
 
 usage() {
     cat <<USAGE
-Usage: $PROG [-i FILE] [-o DIR] [-h]
+Usage: $PROG [-i FILE] [-o DIR] [-q] [-h]
 
 Options:
   -i, --input FILE   Target list, one host[:port] per line, # comments (asked if omitted; default: $DEFAULT_INPUT)
   -o, --output DIR   Output directory, created if missing (asked if omitted; default: $DEFAULT_OUTDIR)
+  -q, --quiet        Suppress screen output (errors are still shown)
   -h, --help         Show this help and exit
 
 Generated files in DIR:
@@ -51,6 +52,7 @@ while (( $# )); do
         --input=*)   input=${1#*=}; shift ;;
         -o|--output) [[ -n ${2:-} ]] || die "$1 requires an argument"; outdir=$2; shift 2 ;;
         --output=*)  outdir=${1#*=}; shift ;;
+        -q|--quiet)  quiet=1; shift ;;
         -h|--help)   usage; exit 0 ;;
         *)           usage >&2; die "unknown argument: $1" ;;
     esac
@@ -58,6 +60,9 @@ done
 
 ask input  "Input file"       "$DEFAULT_INPUT"
 ask outdir "Output directory" "$DEFAULT_OUTDIR"
+
+# Discard normal output from here on; stderr is left untouched.
+if (( quiet )); then exec >/dev/null; fi
 
 [[ -f $input && -r $input ]]  || die "cannot read input file: $input"
 for cmd in sslscan Xalan; do

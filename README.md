@@ -6,7 +6,7 @@
 
 ## Instalación
 
-Cambiar al directorio *Scripts/* y ejecutar este *script* para hacerlo disponible a nivel de sistema
+Clonar o descargar este repositorio en una carpeta de trabajo. Cambiar al directorio *Scripts/* y ejecutar este *script* para hacerlo disponible a nivel de sistema
 
 * cd scripts
 * sudo ./global.sh
