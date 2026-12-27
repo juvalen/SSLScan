@@ -1,0 +1,12 @@
+# SSLScan
+
+Instalar las dependencias sslscan y Xalan:
+
+https://github.com/rbsec/sslscan/tree/master
+$ sudo dnf install xalan-c
+
+Cambiar al directorio Scripts/ y ejecutar global.sh
+
+cd scripts
+sudo ./global.sh
+
