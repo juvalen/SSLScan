@@ -22,6 +22,8 @@ Se necesita instalar previamente **sslscan** y **xsltproc**:
 
 - **check_certificates.sh [-i FILE] [-o DIR] [-h]**
 
+Si no se especifican las opciones -i y -o las pide por pantalla, con valores por defecto *input.list* y *Salida* respectivamente.
+
 ## Ficheros
 
 * **input.list**	 (lista de entrada de direcciones a recorrer)
