@@ -65,7 +65,7 @@ ask outdir "Output directory" "$DEFAULT_OUTDIR"
 if (( quiet )); then exec >/dev/null; fi
 
 [[ -f $input && -r $input ]]  || die "cannot read input file: $input"
-for cmd in sslscan Xalan; do
+for cmd in sslscan xsltproc; do
     command -v "$cmd" >/dev/null || die "command not found: $cmd"
 done
 for xsl in certificates.xsl csv.xsl; do
@@ -79,5 +79,5 @@ trap 'rm -f -- "$targets"' EXIT
 grep -Ev '^[[:space:]]*(#|$)' "$input" >"$targets" || die "no targets in $input"
 
 sslscan --targets="$targets" --xml="$outdir/output.xml"
-Xalan -o "$outdir/certificates.xml" "$outdir/output.xml" "$XSL_DIR/certificates.xsl"
-Xalan -o "$outdir/certificates.csv" "$outdir/output.xml" "$XSL_DIR/csv.xsl"
+xsltproc -o "$outdir/certificates.xml" "$XSL_DIR/certificates.xsl" "$outdir/output.xml"
+xsltproc -o "$outdir/certificates.csv" "$XSL_DIR/csv.xsl" "$outdir/output.xml"

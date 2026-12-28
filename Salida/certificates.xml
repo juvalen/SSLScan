@@ -1,5 +1,5 @@
 <certificates>
-<certificate type="short">
+  <certificate type="short">
    <signature-algorithm>sha256WithRSAEncryption</signature-algorithm>
    <pk error="false" type="RSA" bits="2048"/>
    <subject><![CDATA[www.bbva.es]]></subject>
@@ -11,7 +11,7 @@
    <not-valid-after>Jan 26 23:59:59 2027 GMT</not-valid-after>
    <expired>false</expired>
   </certificate>
-<certificate type="short">
+  <certificate type="short">
    <signature-algorithm>ecdsa-with-SHA256</signature-algorithm>
    <pk error="false" type="EC" curve_name="prime256v1" bits="128"/>
    <subject><![CDATA[interior.gob.es]]></subject>

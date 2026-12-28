@@ -13,7 +13,7 @@ check_certificates.sh \- scan TLS endpoints with sslscan and build certificate r
 Scans the targets listed in the input file with
 .BR sslscan ,
 then transforms the XML result with
-.B Xalan
+.B xsltproc
 into a certificate XML file and a CSV listing.
 .PP
 If
@@ -85,7 +85,7 @@ on success.
 on usage errors, unreadable input, no targets, or a missing command or stylesheet.
 If
 .BR sslscan ,
-.B Xalan
+.B xsltproc
 or another command fails, the script stops with a non-zero status.
 .SH EXAMPLES
 Prompt for both values:
@@ -102,4 +102,4 @@ Run without prompts:
 .SH DEPENDENCIES
 .BR bash (1),
 .BR sslscan (1),
-.B Xalan
+.BR xsltproc (1)
