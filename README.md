@@ -13,10 +13,10 @@ Clonar o descargar este repositorio en una carpeta de trabajo. Cambiar al direct
 
 ## Requisitos
 
-Se necesita instalar previamente **sslscan** y **xalan**:
+Se necesita instalar previamente **sslscan** y **xsltproc**:
 
 * https://github.com/rbsec/sslscan/tree/master
-* *$ sudo dnf install xalan-c*
+* *$ sudo dnf install xsltproc*
 
 ## Uso
 
