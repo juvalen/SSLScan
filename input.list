@@ -1,8 +1,8 @@
 # Datos de entrada para check_certificates.sh
-# Introducir líneas con dirección[:puerto] de los servidores a revisar
+# Introducir líneas con dirección[:puerto] de los servidores a revisar, 443 por defecto
 #
 # fqdn:port
 # IP:port
 www.bbva.es
 www.interior.gob.es
-#1.2.3.4:443
+#1.2.3.4:465
