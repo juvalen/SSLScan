@@ -3,6 +3,7 @@
 #
 # fqdn:port
 # IP:port
-www.bbva.es
-www.interior.gob.es
+#
+# Servidores a revisar:
+#www.bbva.es
 #1.2.3.4:465
