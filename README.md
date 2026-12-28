@@ -30,9 +30,9 @@ Se necesita instalar previamente **sslscan** y **xalan**:
 
 Contenido de **Scripts/**:
 
-* **certificates.xsl** (código para extraccion en XML)
+* **certificates.xsl** (filtro para extraccion en XML)
 * **check_certificates.sh** (ejecutable)
-* **csv.xsl** (código para extraccion en CSV)
+* **csv.xsl** (filtro para extraccion en CSV)
 
 Contenido de **Salida/** tras la ejecución:
 
