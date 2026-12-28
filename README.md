@@ -16,7 +16,7 @@ Clonar o descargar este repositorio en una carpeta de trabajo. Cambiar al direct
 Se necesita instalar previamente **sslscan** y **xsltproc**:
 
 * https://github.com/rbsec/sslscan/tree/master
-* *$ sudo dnf install xsltproc*
+* *$ sudo dnf install xsltproc* # Para Debian cambiar dnf --> apt
 
 ## Uso
 
