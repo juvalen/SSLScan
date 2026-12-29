@@ -8,16 +8,17 @@ DEFAULT_INPUT=input.list
 DEFAULT_OUTDIR=Salida
 input=
 outdir=
-quiet=0
+mode=normal    # normal | quiet (-Q) | subject (-q)
 
 usage() {
     cat <<USAGE
-Usage: $PROG [-i FILE] [-o DIR] [-q] [-h]
+Usage: $PROG [-i FILE] [-o DIR] [-q | -Q] [-h]
 
 Options:
   -i, --input FILE   Target list, one host[:port] per line, # comments (asked if omitted; default: $DEFAULT_INPUT)
   -o, --output DIR   Output directory, created if missing (asked if omitted; default: $DEFAULT_OUTDIR)
-  -q, --quiet        Suppress screen output (errors are still shown)
+  -q, --subject      Print only the certificate subjects
+  -Q, --quiet        Suppress screen output (errors are still shown)
   -h, --help         Show this help and exit
 
 Generated files in DIR:
@@ -52,7 +53,8 @@ while (( $# )); do
         --input=*)   input=${1#*=}; shift ;;
         -o|--output) [[ -n ${2:-} ]] || die "$1 requires an argument"; outdir=$2; shift 2 ;;
         --output=*)  outdir=${1#*=}; shift ;;
-        -q|--quiet)  quiet=1; shift ;;
+        -q|--subject) mode=subject; shift ;;
+        -Q|--quiet)  mode=quiet; shift ;;
         -h|--help)   usage; exit 0 ;;
         *)           usage >&2; die "unknown argument: $1" ;;
     esac
@@ -61,8 +63,10 @@ done
 ask input  "Input file"       "$DEFAULT_INPUT"
 ask outdir "Output directory" "$DEFAULT_OUTDIR"
 
-# Discard normal output from here on; stderr is left untouched.
-if (( quiet )); then exec >/dev/null; fi
+# With -q or -Q, discard normal output from here on; stderr is left untouched.
+# The real stdout is kept on descriptor 3 for the subject list.
+exec 3>&1
+if [[ $mode != normal ]]; then exec >/dev/null; fi
 
 [[ -f $input && -r $input ]]  || die "cannot read input file: $input"
 for cmd in sslscan xsltproc; do
@@ -81,3 +85,18 @@ grep -Ev '^[[:space:]]*(#|$)' "$input" >"$targets" || die "no targets in $input"
 sslscan --targets="$targets" --xml="$outdir/output.xml"
 xsltproc -o "$outdir/certificates.xml" "$XSL_DIR/certificates.xsl" "$outdir/output.xml"
 xsltproc -o "$outdir/certificates.csv" "$XSL_DIR/csv.xsl" "$outdir/output.xml"
+
+# -q: print the text of each <subject>, one per line.
+if [[ $mode == subject ]]; then
+    xsltproc - "$outdir/certificates.xml" >&3 <<'XSL'
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <xsl:output method="text" encoding="UTF-8"/>
+  <xsl:template match="/">
+    <xsl:for-each select="//certificate/subject">
+      <xsl:value-of select="."/>
+      <xsl:text>&#10;</xsl:text>
+    </xsl:for-each>
+  </xsl:template>
+</xsl:stylesheet>
+XSL
+fi
