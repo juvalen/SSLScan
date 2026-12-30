@@ -20,7 +20,7 @@ Se necesita instalar previamente **sslscan** y **xsltproc**:
 
 ## Uso
 
-- **check_certificates.sh [-i FILE] [-o DIR] [-h]**
+- **check_certificates.sh [-i FILE] [-o DIR] [-h] [-q] [-Q]**
 
 Si no se especifican las opciones -i y -o las pide por pantalla, con valores por defecto *input.list* y *Salida* respectivamente.
 
