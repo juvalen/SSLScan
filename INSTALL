@@ -7,6 +7,6 @@ $ sudo dnf install xalan-c
 
 Cambiar al directorio Scripts/ y ejecutar global.sh
 
-cd scripts
+cd Scripts
 sudo ./global.sh
 
